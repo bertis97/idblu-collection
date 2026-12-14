@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche technique avec prix – La collection IDblu</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121212);--card:light-dark(#fff,#1d1e20);--ink:light-dark(#161616,#f1f1f1);--mute:light-dark(#5d5d5d,#a9a9a9);--line:light-dark(#dcdfe3,#33363a);--blu:#185FA5;--blu2:light-dark(#185FA5,#6aa6e6);--warn:light-dark(#8a4b00,#f0b45a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font-size:28px;line-height:1.2;margin:26px 0 8px}
+.lede{max-width:72ch;color:var(--mute);margin:0 0 14px}
+.how{max-width:80ch;background:var(--card);border-radius:10px;padding:12px 16px;margin:0 0 16px;font-size:14px}
+.how ul{margin:6px 0 0;padding-left:20px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+select{font:inherit;font-size:16px;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-width:210px}
+select:focus-visible{outline:3px solid var(--blu2);outline-offset:1px}
+.tot{margin-left:auto;font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:18px 0 30px}
+.card{background:var(--card);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;break-inside:avoid}
+.hd{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.hd h2{font-size:18px;margin:0;line-height:1.25}
+.hd small{color:var(--mute);font-size:13px}
+.price{font-size:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.col{display:flex;align-items:center;gap:8px;font-size:14px}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25);flex:none}
+.mocks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mock{margin:0}
+.st{position:relative;aspect-ratio:1050/1175;background:#fff;border-radius:8px;overflow:hidden}
+.st img{position:absolute;display:block}
+.st .g{inset:0;width:100%;height:100%}
+.mock figcaption{font-size:12px;color:var(--mute);text-align:center;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.file{font:12px "IBM Plex Mono",ui-monospace,monospace;word-break:break-all}
+.warn{color:var(--warn);font-size:12px}
+.sel{display:flex;gap:8px;flex-wrap:wrap}
+.sel select{min-width:0;flex:1;height:40px;font-size:14px}
+.files{background:var(--card);border-radius:12px;padding:16px;margin-bottom:50px}
+.files h2{margin:0 0 8px;font-size:20px}
+.files p{margin:0 0 10px;color:var(--mute);font-size:14px;max-width:80ch}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 16px}
+@media(max-width:860px){.bar{position:static}.grid{grid-template-columns:minmax(0,1fr)}select{min-width:0;width:100%}.bar label{flex:1 1 200px}.tot{margin-left:0}}
+@media print{.bar{position:static}.bar select{border:0}.grid{grid-template-columns:1fr 1fr}body{background:#fff}.card{border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <h1>Fiche finale IDblu : 16 morceaux</h1>
+ <p class="lede">Chaque morceau garde son emplacement à l'avant et au dos. Les designs, eux, sont interchangeables : choisissez-en un autre en haut pour tous les morceaux, ou dans une carte pour un seul morceau. La fiche recalcule la taille et le fichier à utiliser.</p>
+ <div class="how"><b>Comment lire les mesures</b> (taille L)
+  <ul>
+   <li><b>Sous le col</b> : distance entre la couture du col, au centre, et le haut du design.</li>
+   <li><b>Côté cœur</b> : distance entre le milieu du vêtement et le centre du design, vers la gauche de la personne qui le porte.</li>
+   <li><b>Largeur</b> : la largeur du design imprimé. La hauteur suit automatiquement.</li>
+   <li><b>Fichier</b> : le PNG à téléverser dans Tapstitch, dans le dossier le dossier <span class="file">impression</span>. Version claire pour un vêtement pâle, foncée pour un vêtement foncé.</li>
+  </ul>
+ </div>
+</header>
+<div class="wrap bar">
+ <label class="f">Design du dos (tous les morceaux)<select id="gb"></select></label>
+ <label class="f">Logo de l'avant (tous les morceaux)<select id="gf"></select></label>
+ <span class="tot" id="tot"></span>
+</div>
+<main class="wrap grid" id="grid"></main>
+<section class="wrap files">
+ <h2>Fichiers d'impression</h2>
+ <p>Tous les fichiers sont des PNG transparents, rognés au ras du design, dans le dossier <span class="file">impression</span>. Dans Tapstitch, téléversez le fichier, puis réglez sa largeur et sa position selon la carte du morceau.</p>
+ <div class="fl" id="fl"></div>
+</section>
+<script>
+{
+const DATA={"items": [{"i": 0, "k": "RT0063", "n": "Essential Cotton T-Shirt", "t": "T-shirts", "pr": 13.45, "ppi": 24.696, "ref": {"b": 183.0, "f": 183.0}, "col": "Navy Blue", "h": "#2c2e44", "v": "fonce", "f": {"d": "logo", "w": 3.5, "x": 4.2, "y": 6.93}, "b": {"d": "ondulation", "w": 14, "x": 0, "y": 3.07}}, {"i": 1, "k": "R00156", "n": "Soft Hooded Sports Jacket", "t": "Vestes & manteaux", "pr": 22.99, "ppi": 22.593, "ref": {"b": 389.8, "f": 389.8}, "col": "Light Gray", "h": "#b6c0c0", "v": "clair", "f": {"d": "logo", "w": 3.5, "x": 4.65, "y": 3.51}, "b": {"d": "voix", "w": 14, "x": 0, "y": 1.5}}, {"i": 2, "k": "UT0299", "n": "Unisex Stand Collar Jacket", "t": "Vestes & manteaux", "pr": 37.45, "ppi": 25.285, "ref": {"b": 183.8, "f": 183.0}, "col": "Flower Gray", "h": "#a7a8aa", "v": "clair", "f": {"d": "logo", "w": 3.5, "x": 3.68, "y": 7.45}, "b": {"d": "relief", "w": 14, "x": 0, "y": 5.36}}, {"i": 3, "k": "UT0264", "n": "Unisex Drop Shoulder Full Zip Hoodie", "t": "Hoodies", "pr": 39.99, "ppi": 22.593, "ref": {"b": 389.0, "f": 389.8}, "col": "Navy Blue", "h": "#212832", "v": "fonce", "f": {"d": "symbole", "w": 2.5, "x": 4, "y": 3.37}, "b": {"d": "relief", "w": 14, "x": 0, "y": 1.5}}, {"i": 4, "k": "RU0005", "n": "Crew Neck Drop Shoulder Long Sleeve Shirt", "t": "Chemises & blouses", "pr": 17.99, "ppi": 20.581, "ref": {"b": 281.2, "f": 302.2}, "col": "Black", "h": "#191a1e", "v": "fonce", "f": {"d": "logo", "w": 3.5, "x": 4, "y": 7}, "b": {"d": "relief", "w": 14, "x": 0, "y": 4}}, {"i": 5, "k": "RQ0049", "n": "Contrast Plaid Boxy Zip Hoodie", "t": "Hoodies", "pr": 42.99, "ppi": 21.609, "ref": {"b": 393.7, "f": 393.7}, "col": "Flower Gray", "h": "#cfcdcc", "v": "clair", "f": {"d": "logo", "w": 3.5, "x": 4.3, "y": 3.51}, "b": {"d": "relief", "w": 14, "x": 0, "y": 1.72}}, {"i": 6, "k": "UT0319", "n": "Unisex Boxy Quarter-Zip Sweatshirt", "t": "Sweatshirts", "pr": 25.99, "ppi": 19.655, "ref": {"b": 177.0, "f": 177.0}, "col": "Black", "h": "#262a2b", "v": "fonce", "f": {"d": "logo", "w": 3.5, "x": 4.17, "y": 9.59}, "b": {"d": "voix", "w": 14, "x": 0, "y": 5.92}}, {"i": 7, "k": "R00286", "n": "Oversize Fleeced Hoodie", "t": "Hoodies", "pr": 25.99, "ppi": 18.506, "ref": {"b": 410.5, "f": 410.5}, "col": "Navy Blue", "h": "#202742", "v": "fonce", "f": {"d": "logo", "w": 3.5, "x": 0, "y": 3.63}, "b": {"d": "relief", "w": 14, "x": 0, "y": 1.5}}, {"i": 8, "k": "UT0301", "n": "Unisex Stand Collar Jacket", "t": "Vestes & manteaux", "pr": 37.45, "ppi": 22.927, "ref": {"b": 185.2, "f": 185.2}, "col": "Navy Blue", "h": "#263137", "v": "fonce", "f": {"d": "logo", "w": 3.5, "x": 4, "y": 7}, "b": {"d": "signature", "w": 14, "x": 0, "y": 7.01}}, {"i": 9, "k": "UT0238", "n": "Unisex Regular Fit Polo Shirt", "t": "Polos", "pr": 20.45, "ppi": 22.164, "ref": {"b": 119.2, "f": 119.2}, "col": "Navy Blue", "h": "#1b2435", "v": "fonce", "f": {"d": "logo", "w": 3.5, "x": 4.44, "y": 8.48}, "b": {"d": "relief", "w": 14, "x": 0, "y": 4.74}}, {"i": 10, "k": "RW0075", "n": "Relaxed Fit Hoodie", "t": "Hoodies", "pr": 20.45, "ppi": 20.26, "ref": {"b": 300.4, "f": 300.4}, "col": "Navy Blue", "h": "#1e2630", "v": "fonce", "f": {"d": "logo", "w": 3.5, "x": 0, "y": 4.08}, "b": {"d": "brevet", "w": 14, "x": 0, "y": 3.11}}, {"i": 11, "k": "RW0007", "n": "Oversized Crewneck Taped Sweatshirt", "t": "Sweatshirts", "pr": 28.99, "ppi": 22.338, "ref": {"b": 256.5, "f": 256.5}, "col": "Black", "h": "#1d1c21", "v": "fonce", "f": {"d": "logo", "w": 3.5, "x": 0, "y": 5.46}, "b": {"d": "repetition", "w": 15.62, "x": 0, "y": 3.19}}, {"i": 12, "k": "MT0003", "n": "Men's Quarter Zip Sweatshirt", "t": "Sweatshirts", "pr": 23.45, "ppi": 21.633, "ref": {"b": 105.8, "f": 105.8}, "col": "Black", "h": "#191918", "v": "fonce", "f": {"d": "logo", "w": 3.5, "x": 4.23, "y": 8.74}, "b": {"d": "relief", "w": 14, "x": 0, "y": 6.65}}, {"i": 13, "k": "RT0061", "n": "Essential Crewneck Long-Sleeve T-Shirt", "t": "T-shirts manches longues", "pr": 18.99, "ppi": 17.952, "ref": {"b": 207.0, "f": 207.0}, "col": "Navy Blue", "h": "#1b1c2a", "v": "fonce", "f": {"d": "logo", "w": 3.5, "x": 4, "y": 7}, "b": {"d": "relief", "w": 14, "x": 0, "y": 4}}, {"i": 14, "k": "RU0010", "n": "Pure Cotton Unisex T-Shirt", "t": "T-shirts", "pr": 9.45, "ppi": 22.062, "ref": {"b": 198.0, "f": 198.0}, "col": "Classic Black", "h": "#141414", "v": "fonce", "f": {"d": "logo", "w": 3.5, "x": 4, "y": 7}, "b": {"d": "relief", "w": 14, "x": 0, "y": 4}}, {"i": 15, "k": "RQ0024", "n": "Essential Heavyweight Sweat Cardigan", "t": "Tricots & cardigans", "pr": 32.99, "ppi": 20.451, "ref": {"b": 189.0, "f": 187.5}, "col": "Flower Gray", "h": "#c7c8cd", "v": "clair", "f": {"d": "logo", "w": 3.5, "x": 5.44, "y": 9.81}, "b": {"d": "relief", "w": 14, "x": 0, "y": 5.28}}], "asp": {"relief": 1.0877, "voix": 1.1464, "logo": 0.265, "empile": 0.8962, "symbole": 1.0, "ondulation": 1.1567, "isolignes": 1.1616, "repetition": 1.1018, "signature": 0.8121, "brevet": 1.0853, "agent": 0.5678}}, ITEMS=DATA.items, ASP=DATA.asp;
+const BACK={relief:'06 Relief',voix:'17 Voix',isolignes:'36 Isolignes',ondulation:'41 Ondulation',brevet:'131 Brevet',signature:'134 Signature',repetition:'150 Répétition',agent:'Boîte IDblu Agent'};
+const FRONT={logo:{n:'Logo IDblu',w:3.5},symbole:{n:'Symbole',w:2.5},empile:{n:'Logo empilé',w:4},agent:{n:'Boîte IDblu Agent',w:3.5}};
+const AREA_W=15.75, AREA_H=20.47, TOP={f:3,b:1.5}, PRINT=4.5;
+const $=id=>document.getElementById(id);
+const num=v=>v.toLocaleString('fr-CA',{minimumFractionDigits:1,maximumFractionDigits:1});
+const money=v=>v.toLocaleString('fr-CA',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0$';
+const g={f:'',b:''}, own={};
+const pick=(p,s)=>(own[p.k]&&own[p.k][s])||g[s]||p[s].d;
+function slot(p,s){
+  const o=p[s], d=pick(p,s), a=ASP[d];
+  let w=s==='b'?o.w:(d===o.d?o.w:FRONT[d].w), note='';
+  const maxH=TOP[s]+AREA_H-o.y, fitW=Math.min(AREA_W,maxH/a);
+  if(w>fitW+0.01){w=fitW;note=`Réduit à ${num(w)} po pour rester dans la zone d'impression.`}
+  return {d,w,h:w*a,x:o.x,y:o.y,note,file:`${s==='b'?'dos':'avant'}-${d}-${p.v}.png`,name:s==='b'?BACK[d]:FRONT[d].n};
+}
+function mock(p,s,o){
+  const f=document.createElement('figure');f.className='mock';
+  const st=document.createElement('div');st.className='st';
+  const gi=document.createElement('img');gi.className='g';gi.src=`img/${p.i}${s}.webp`;gi.alt=`${p.n}, ${p.col}, ${s==='f'?'avant':'dos'}, avec ${o.name}`;gi.loading='lazy';
+  const di=document.createElement('img');di.src=`d/${o.d}-${p.v}.webp`;di.alt='';di.loading='lazy';
+  di.style.width=o.w*p.ppi/1050*100+'%';di.style.left=(525+(o.x-o.w/2)*p.ppi)/1050*100+'%';di.style.top=(p.ref[s]+o.y*p.ppi)/1175*100+'%';
+  if(p.v==='clair')di.style.mixBlendMode='multiply';
+  st.append(gi,di);const c=document.createElement('figcaption');c.textContent=s==='f'?'Avant':'Dos';f.append(st,c);return f;
+}
+function opts(sel,map,first,val){sel.replaceChildren(...[['',first],...Object.entries(map).map(([k,v])=>[k,typeof v==='string'?v:v.n])].map(([k,t])=>{const o=document.createElement('option');o.value=k;o.textContent=t;o.selected=k===val;return o}))}
+function row(s,o){
+  const tr=document.createElement('tr');
+  const pos=s==='b'?'centré':Math.abs(o.x)<0.05?'centré':`${num(Math.abs(o.x))} po ${o.x>0?'côté cœur':'côté droit'}`;
+  [[s==='f'?'Avant':'Dos'],[o.name],[`${num(o.w)} × ${num(o.h)} po`,'n'],[`${num(o.y)} po`,'n'],[pos,'n'],[o.file,'file']].forEach(([t,c])=>{const td=document.createElement(t===(s==='f'?'Avant':'Dos')?'th':'td');td.textContent=t;if(c)td.className=c;tr.append(td)});
+  return tr;
+}
+function card(p){
+  const el=document.createElement('article');el.className='card';
+  const f=slot(p,'f'), b=slot(p,'b');
+  const hd=document.createElement('div');hd.className='hd';
+  const h=document.createElement('h2');h.textContent=p.n;const sm=document.createElement('small');sm.textContent=` #${p.k} · ${p.t}`;h.append(sm);
+  const pr=document.createElement('span');pr.className='price';pr.textContent=money(p.pr+2*PRINT);pr.title=`Vêtement ${money(p.pr)} + 2 côtés imprimés`;
+  hd.append(h,pr);
+  const col=document.createElement('div');col.className='col';const dot=document.createElement('span');dot.className='dot';dot.style.background=p.h;col.append(dot,`Couleur : ${p.col} · fichiers en version ${p.v==='clair'?'claire':'foncée'}`);
+  const mocks=document.createElement('div');mocks.className='mocks';mocks.append(mock(p,'f',f),mock(p,'b',b));
+  const t=document.createElement('table');t.innerHTML='<thead><tr><th>Côté</th><th>Design</th><th>Largeur × hauteur</th><th>Sous le col</th><th>Horizontal</th><th>Fichier</th></tr></thead>';
+  const tb=document.createElement('tbody');tb.append(row('f',f),row('b',b));t.append(tb);
+  const tw=document.createElement('div');tw.style.overflowX='auto';tw.append(t);
+  const sel=document.createElement('div');sel.className='sel';
+  const sf=document.createElement('select'),sb=document.createElement('select');
+  sf.setAttribute('aria-label',`Logo de l'avant pour ${p.n}`);sb.setAttribute('aria-label',`Design du dos pour ${p.n}`);
+  opts(sf,FRONT,`Avant : ${FRONT[g.f||p.f.d].n}${g.f?' (choix global)':' (votre choix)'}`,(own[p.k]||{}).f||'');
+  opts(sb,BACK,`Dos : ${BACK[g.b||p.b.d]}${g.b?' (choix global)':' (votre choix)'}`,(own[p.k]||{}).b||'');
+  sf.onchange=()=>{(own[p.k]=own[p.k]||{}).f=sf.value;el.replaceWith(card(p))};
+  sb.onchange=()=>{(own[p.k]=own[p.k]||{}).b=sb.value;el.replaceWith(card(p))};
+  sel.append(sf,sb);
+  el.append(hd,col,mocks,tw);
+  [f,b].forEach(o=>{if(o.note){const w=document.createElement('div');w.className='warn';w.textContent=`${o.name} : ${o.note}`;el.append(w)}});
+  el.append(sel);
+  return el;
+}
+function render(){$('grid').replaceChildren(...ITEMS.map(card));
+  const tot=ITEMS.reduce((a,p)=>a+p.pr+2*PRINT,0);$('tot').textContent=`16 morceaux · 1 de chaque : ${money(tot)}`}
+opts($('gb'),BACK,'Choix de chaque morceau','');opts($('gf'),FRONT,'Choix de chaque morceau','');
+$('gb').onchange=()=>{g.b=$('gb').value;ITEMS.forEach(p=>own[p.k]&&delete own[p.k].b);render()};
+$('gf').onchange=()=>{g.f=$('gf').value;ITEMS.forEach(p=>own[p.k]&&delete own[p.k].f);render()};
+const files=[...Object.entries(FRONT).map(([k,v])=>['avant',k,v.n]),...Object.entries(BACK).map(([k,v])=>['dos',k,v])];
+$('fl').replaceChildren(...files.flatMap(([s,k,n])=>['clair','fonce'].map(v=>{const d=document.createElement('div');d.className='file';d.textContent=`${s}-${k}-${v}.png`;d.title=`${n}, version ${v==='clair'?'claire':'foncée'}`;return d})));
+render();
+}
+</script>
+</body>
+</html>
