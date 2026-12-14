@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La collection IDblu</title>
+<style>
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSans-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSans-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexSans-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"PlexMono";src:url(fonts/IBMPlexMono-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+:root{--b50:#E6F1FB;--b100:#B5D4F4;--b200:#85B7EB;--b400:#378ADD;--b600:#185FA5;--b800:#0C447C;--b900:#042C53;--ink:#161616;--ink2:#393939;--ink4:#5f5f5f;--line:#d9e3ee;--soft:#F4F8FC;--white:#fff;--r:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--soft);color:var(--ink);font:16px/1.55 "Plex",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--b400);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:"PlexMono",ui-monospace,monospace}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(244,248,252,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{display:flex;align-items:center}
+.brand img{height:26px;width:auto;display:block}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:var(--ink2);text-decoration:none;font-weight:500;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--b50);color:var(--b800)}
+.favbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:0 14px;min-height:44px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-weight:600;color:var(--b800)}
+.favbtn[aria-pressed=true]{background:var(--b600);border-color:var(--b600);color:#fff}
+.favbtn svg{width:18px;height:18px}
+
+/* hero */
+.hero{padding-block:54px 30px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--b800);background:var(--b50);border:1px solid var(--b100);padding:5px 12px;border-radius:999px}
+.hero h1{font-size:clamp(36px,5.6vw,62px);line-height:1.02;letter-spacing:-.02em;margin:16px 0 14px;font-weight:700;color:var(--b900)}
+.hero h1 em{font-style:normal;color:var(--b600)}
+.hero p{font-size:18px;color:var(--ink2);max-width:46ch;margin:0 0 24px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--b600);color:#fff;text-decoration:none;font-weight:600;padding:0 24px;min-height:50px;border-radius:999px;box-shadow:0 6px 18px rgba(24,95,165,.28);transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.stack{position:relative;height:440px}
+.stack .m{position:absolute;width:56%;border-radius:var(--r);overflow:hidden;box-shadow:0 18px 40px rgba(4,44,83,.16);background:#fff;transition:transform .3s}
+.stack .m:nth-child(1){left:0;top:40px;transform:rotate(-6deg)}
+.stack .m:nth-child(2){left:22%;top:0;z-index:2}
+.stack .m:nth-child(3){right:0;top:60px;transform:rotate(6deg)}
+.stack:hover .m:nth-child(1){transform:rotate(-9deg) translateX(-8px)}
+.stack:hover .m:nth-child(3){transform:rotate(9deg) translateX(8px)}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--ink4)}
+.facts b{display:block;font-size:22px;color:var(--b800)}
+
+/* composite garment */
+.gm{position:relative;aspect-ratio:1050/1175;background:#fff;overflow:hidden}
+.gm img{position:absolute;display:block;pointer-events:none;user-select:none}
+.gm .g{inset:0;width:100%;height:100%}
+
+/* catalogue */
+.sec{padding-block:40px}
+.sec h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.015em;margin:0 0 6px;color:var(--b900)}
+.sec .sub{color:var(--ink4);margin:0 0 22px;max-width:60ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.chip small{color:var(--ink4);font-size:12px}
+.chip[aria-pressed=true]{background:var(--b900);border-color:var(--b900);color:#fff}
+.chip[aria-pressed=true] small{color:var(--b100)}
+.chip:focus-visible{outline:3px solid var(--b400);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 2px rgba(4,44,83,.05);border:1px solid #e8eef5;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(4,44,83,.12)}
+.card .open{all:unset;cursor:pointer;display:block;position:relative;width:100%}
+.card .open:focus-visible{outline:3px solid var(--b400);outline-offset:-3px}
+.card .gm .back{opacity:0;transition:opacity .25s}
+.card:hover .gm .back,.card .open:focus-visible .gm .back{opacity:1}
+.card .gm .back img{position:absolute}
+.heart{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.heart svg{width:22px;height:22px;fill:none;stroke:var(--b600);stroke-width:2;transition:transform .2s}
+.heart[aria-pressed=true] svg{fill:var(--b600);transform:scale(1.08)}
+.heart:focus-visible{outline:3px solid var(--b400)}
+.badge{position:absolute;left:12px;top:12px;z-index:3;font-size:12px;font-weight:600;background:var(--b50);color:var(--b800);padding:3px 10px;border-radius:999px}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.info h3{margin:0;font-size:17px;line-height:1.3}
+.info .cat{font-size:13px;color:var(--ink4)}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dot{all:unset;box-sizing:border-box;cursor:pointer;width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.18);box-shadow:inset 0 0 0 2px #fff;position:relative}
+.dot::after{content:"";position:absolute;inset:-11px}
+.dot[aria-pressed=true]{outline:2px solid var(--b600);outline-offset:2px}
+.dot:focus-visible{outline:3px solid var(--b400);outline-offset:2px}
+.cname{font-size:13px;color:var(--ink4)}
+.empty{grid-column:1/-1;text-align:center;padding:40px;background:var(--white);border-radius:var(--r);color:var(--ink4)}
+
+/* designs */
+.dgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.dcard{background:var(--b900);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:center;color:#e6f1fb}
+.dcard.lt{background:var(--white);color:var(--ink);border:1px solid #e8eef5}
+.dcard .im{height:140px;display:grid;place-items:center;width:100%}
+.dcard img{max-height:140px;width:auto;object-fit:contain}
+.dcard span{font-size:13px;font-weight:600;text-align:center}
+
+/* about */
+.about{background:var(--b900);color:#e6f1fb;border-radius:28px;padding:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.about h2{color:#fff;grid-column:1/-1;margin:0}
+.about h3{margin:0 0 6px;color:#fff;font-size:18px}
+.about p{margin:0;color:var(--b100);font-size:15px}
+footer{padding-block:40px 60px;color:var(--ink4);font-size:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer img{height:22px;width:auto}
+
+/* product dialog */
+dialog.pd{border:0;padding:0;border-radius:28px;width:min(1060px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--white);color:var(--ink);box-shadow:0 30px 80px rgba(4,44,83,.3)}
+dialog.pd::backdrop{background:rgba(4,44,83,.45);backdrop-filter:blur(3px)}
+.pdin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);max-height:calc(100dvh - 32px)}
+.pdimg{background:var(--soft);padding:20px;display:flex;flex-direction:column;gap:12px;position:relative}
+.zoomer{border-radius:20px;overflow:hidden;cursor:zoom-in;position:relative}
+.zoomer.on{cursor:zoom-out}
+.zoomer .gm{transition:transform .2s ease-out}
+.view{display:flex;gap:8px;justify-content:center}
+.seg{all:unset;cursor:pointer;min-height:44px;padding:0 20px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-weight:600;display:inline-flex;align-items:center}
+.seg[aria-pressed=true]{background:var(--b600);border-color:var(--b600);color:#fff}
+.seg:focus-visible{outline:3px solid var(--b400);outline-offset:2px}
+.hint{font-size:12px;color:var(--ink4);text-align:center}
+.pdtxt{padding:26px 28px 28px;overflow:auto;display:flex;flex-direction:column;gap:18px}
+.pdtxt h2{margin:0;font-size:28px;line-height:1.15;color:var(--b900)}
+.pdtxt .cat{color:var(--ink4);font-size:14px}
+.pdtxt h4{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--ink4)}
+.pdtxt h4 b{color:var(--ink);font-weight:600}
+.pdtxt .dots .dot{width:30px;height:30px}
+.close{all:unset;cursor:pointer;position:absolute;top:14px;left:14px;z-index:5;width:44px;height:44px;border-radius:50%;background:var(--white);display:grid;place-items:center;font-size:22px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.close:focus-visible{outline:3px solid var(--b400)}
+.pdheart{position:static;box-shadow:none;border:1px solid var(--line)}
+.tline{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;width:76px;border-radius:14px;border:2px solid var(--line);padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;text-align:center;line-height:1.2;background:var(--soft)}
+.opt .oi{height:44px;display:grid;place-items:center;width:100%}
+.opt img{max-height:44px;width:auto}
+.opt[aria-pressed=true]{border-color:var(--b600);background:var(--b50)}
+.opt:focus-visible{outline:3px solid var(--b400);outline-offset:2px}
+.opts.dk .opt{background:var(--b900);color:#e6f1fb;border-color:#24466b}
+.opts.dk .opt[aria-pressed=true]{border-color:var(--b200);background:var(--b800)}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.sizes span{min-width:44px;height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-weight:500;font-size:14px}
+.allc{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.allc button{all:unset;box-sizing:border-box;cursor:pointer;border-radius:12px;overflow:hidden;border:2px solid transparent;display:block;width:100%}
+.allc button[aria-pressed=true]{border-color:var(--b600)}
+.allc button:focus-visible{outline:3px solid var(--b400)}
+.allc .gm{border-radius:10px}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+.facts2{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.facts2 dt{color:var(--ink4)}.facts2 dd{margin:0}
+
+@media(max-width:880px){
+ .hero{grid-template-columns:minmax(0,1fr);padding-top:32px}
+ .stack{margin-inline:auto;width:100%}
+ .stack{height:330px;max-width:460px}
+ .nav a.hide-s{display:none}
+ .about{grid-template-columns:minmax(0,1fr);padding:28px}
+ dialog.pd{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}
+ .pdin{grid-template-columns:minmax(0,1fr);max-height:100dvh;overflow:auto}
+ .pdtxt{overflow:visible}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#" aria-label="IDblu, haut de la page"><img src="d/logo-clair.webp" alt="IDblu" width="1000" height="265"></a>
+  <nav class="nav" aria-label="Sections">
+   <a href="#collection">Collection</a>
+   <a href="#designs" class="hide-s">Designs</a>
+   <a href="#apropos" class="hide-s">À propos</a>
+  </nav>
+  <button class="favbtn" id="favbtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/></svg><span id="favn">0</span><span class="sr" style="position:absolute;left:-9999px">coups de cœur</span></button>
+ </div>
+</header>
+
+<main>
+ <section class="wrap hero">
+  <div>
+   <span class="kick">Nouvelle collection · conçue au Québec</span>
+   <h1>Porter <em>IDblu</em>, en toutes les couleurs.</h1>
+   <p>16 morceaux, du t-shirt au cardigan molletonné, avec nos designs imprimés au dos et le logo côté cœur. Choisissez la couleur, essayez un autre design.</p>
+   <a class="cta" href="#collection">Voir la collection <span aria-hidden="true">→</span></a>
+   <div class="facts"><div><b>16</b>morceaux</div><div><b>109</b>couleurs</div><div><b>11</b>designs</div></div>
+  </div>
+  <div class="stack" id="stack" aria-hidden="true"></div>
+ </section>
+
+ <section class="wrap sec" id="collection">
+  <h2>La collection</h2>
+  <p class="sub">Cliquez sur un morceau pour le voir de près, changer sa couleur ou son design. Les pastilles changent la couleur directement.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filtrer par type"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section class="wrap sec" id="designs">
+  <h2>Les designs</h2>
+  <p class="sub">Huit designs pour le dos et quatre logos pour l'avant. La Boîte IDblu Agent va aux deux endroits. Chacun existe en version pâle et foncée, selon la couleur du vêtement.</p>
+  <div class="dgal" id="dgal"></div>
+ </section>
+
+ <section class="wrap sec" id="apropos">
+  <div class="about">
+   <h2>À propos de la collection</h2>
+   <div><h3>Des designs maison</h3><p>Chaque design vient de l'univers IDblu : formes abstraites, typographie et clins d'œil au Québec.</p></div>
+   <div><h3>Imprimé sur demande</h3><p>Chaque morceau est imprimé à la commande, au dos et à l'avant. Pas de surplus, pas de gaspillage.</p></div>
+   <div><h3>Pour toutes les saisons</h3><p>Du t-shirt léger au hoodie molletonné, en passant par les vestes et le polo.</p></div>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><img src="d/logo-clair.webp" alt="IDblu" width="1000" height="265"><span>La collection IDblu · Les couleurs à l'écran peuvent varier légèrement du vêtement réel.</span> <a href="fiche.html" style="color:var(--b600);font-weight:600">Fiche technique</a></footer>
+
+<dialog class="pd" id="pd" aria-labelledby="pdname">
+ <div class="pdin">
+  <div class="pdimg">
+   <button class="close" id="pdclose" aria-label="Fermer">×</button>
+   <div class="zoomer" id="zoomer" role="button" tabindex="0" aria-label="Zoomer sur l'image"></div>
+   <div class="view" role="group" aria-label="Vue"><button class="seg" data-v="f">Avant</button><button class="seg" data-v="b">Dos</button></div>
+   <div class="hint">Touchez l'image pour zoomer à l'endroit voulu. Touchez encore pour revenir.</div>
+  </div>
+  <div class="pdtxt">
+   <div class="tline"><div><h2 id="pdname"></h2><div class="cat" id="pdcat"></div></div><button class="heart pdheart" id="pdheart" aria-pressed="false" aria-label="Ajouter aux coups de cœur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+   <p id="pdbl" style="margin:0;color:var(--ink2)"></p>
+   <div><h4 id="pdcl"></h4><div class="dots" id="pddots" role="group" aria-label="Couleur"></div></div>
+   <div><h4>Design au dos</h4><div class="opts" id="optb" role="group" aria-label="Design au dos"></div></div>
+   <div><h4>Logo à l'avant</h4><div class="opts" id="optf" role="group" aria-label="Logo à l'avant"></div></div>
+   <div><h4>Tailles offertes</h4><div class="sizes" id="pdsz"></div></div>
+   <div><h4 id="pdall"></h4><div class="allc" id="allc"></div></div>
+   <details><summary>Tissu et guide des tailles</summary><dl class="facts2" id="pdfacts"></dl><div style="overflow-x:auto"><table id="pdguide"></table></div><p style="font-size:12px;color:var(--ink4);margin:6px 0 0">Mesures en centimètres, vêtement à plat.</p></details>
+  </div>
+ </div>
+</dialog>
+
+<script>
+{
+const DATA={"items": [{"i": 0, "k": "RT0063", "n": "T-shirt essentiel", "cat": "T-shirts", "bl": "Coupe ample, coton épais. Le t-shirt de tous les jours.", "comp": "100 % coton", "gsm": "260", "sz": ["S", "M", "L", "XL", "2XL", "3XL"], "guide": {"Taille": ["S", "M", "L", "XL", "2XL", "3XL"], "Poitrine (largeur à plat)": ["50", "52.5", "55", "57.5", "60", "62.5"], "Longueur": ["67.5", "69.5", "72", "74.5", "76.5", "78"]}, "ppi": 24.696, "ref": {"b": 183.0, "f": 183.0}, "cols": [{"n": "Noir", "h": "#1a1a1a", "v": "fonce"}, {"n": "Blanc", "h": "#eaebeb", "v": "clair"}, {"n": "Gris perle", "h": "#e7e7e9", "v": "clair"}, {"n": "Abricot", "h": "#f2e4cb", "v": "clair"}, {"n": "Rose", "h": "#e9b2bb", "v": "clair"}, {"n": "Bleu", "h": "#a9cef5", "v": "clair"}, {"n": "Gris foncé", "h": "#56575b", "v": "fonce"}, {"n": "Bourgogne", "h": "#6f1b25", "v": "fonce"}, {"n": "Café", "h": "#553c2f", "v": "fonce"}, {"n": "Bleu marine", "h": "#2c2e44", "v": "fonce"}], "c0": 9, "f": {"d": "logo", "w": 3.5, "x": 4.2, "y": 6.93}, "b": {"d": "ondulation", "w": 14, "x": 0, "y": 3.07}}, {"i": 1, "k": "R00156", "n": "Veste sport à capuchon", "cat": "Vestes", "bl": "Légère et souple, pour bouger ou se promener.", "comp": "100 % polyester", "gsm": "130", "sz": ["M", "L", "XL", "2XL"], "guide": {"Taille": ["M", "L", "XL", "2XL"], "Poitrine (largeur à plat)": ["54", "57", "60", "63"], "Longueur": ["70", "72", "74", "76"]}, "ppi": 22.593, "ref": {"b": 389.8, "f": 389.8}, "cols": [{"n": "Gris pâle", "h": "#b6c0c0", "v": "clair"}, {"n": "Bleu foncé", "h": "#323756", "v": "fonce"}, {"n": "Gris foncé", "h": "#141a19", "v": "fonce"}], "c0": 0, "f": {"d": "logo", "w": 3.5, "x": 4.65, "y": 3.51}, "b": {"d": "voix", "w": 14, "x": 0, "y": 1.5}}, {"i": 2, "k": "UT0299", "n": "Veste col montant", "cat": "Vestes", "bl": "Zip pleine longueur et col qui protège du vent.", "comp": "Extérieur : polyester, coton et élasthanne · doublure : polyester et élasthanne", "gsm": "380", "sz": ["S", "M", "L", "XL", "2XL", "3XL"], "guide": {"Taille": ["S", "M", "L", "XL", "2XL", "3XL"], "Poitrine (largeur à plat)": ["51", "53", "55", "57", "59", "61"], "Longueur": ["64.5", "66.5", "68.5", "70.5", "72.5", "74.5"]}, "ppi": 25.285, "ref": {"b": 183.8, "f": 183.0}, "cols": [{"n": "Noir", "h": "#1e1f23", "v": "fonce"}, {"n": "Beige", "h": "#e9e6dd", "v": "clair"}, {"n": "Gris chiné", "h": "#a7a8aa", "v": "clair"}, {"n": "Bleu ciel", "h": "#b3cdde", "v": "clair"}, {"n": "Lime", "h": "#d9ce8c", "v": "clair"}, {"n": "Bleu marine", "h": "#252c32", "v": "fonce"}], "c0": 2, "f": {"d": "logo", "w": 3.5, "x": 3.68, "y": 7.45}, "b": {"d": "relief", "w": 14, "x": 0, "y": 5.36}}, {"i": 3, "k": "UT0264", "n": "Hoodie zippé", "cat": "Hoodies", "bl": "Épaules tombantes et doublure de capuchon contrastée.", "comp": "Extérieur : polyester, coton et élasthanne · doublure : polyester et élasthanne", "gsm": "380", "sz": ["S", "M", "L", "XL", "2XL", "3XL"], "guide": {"Taille": ["S", "M", "L", "XL", "2XL", "3XL"], "Poitrine (largeur à plat)": ["53", "55", "57", "59", "61", "63"], "Longueur": ["64", "66", "68", "70", "72", "74"]}, "ppi": 22.593, "ref": {"b": 389.0, "f": 389.8}, "cols": [{"n": "Noir", "h": "#2a2a2a", "v": "fonce"}, {"n": "Gris chiné", "h": "#c4c5c4", "v": "clair"}, {"n": "Rouge", "h": "#7a2632", "v": "fonce"}, {"n": "Bleu marine", "h": "#212832", "v": "fonce"}], "c0": 3, "f": {"d": "symbole", "w": 2.5, "x": 4, "y": 3.37}, "b": {"d": "relief", "w": 14, "x": 0, "y": 1.5}}, {"i": 4, "k": "RU0005", "n": "Manches longues épaules tombantes", "cat": "Manches longues", "bl": "Coton épais, coupe carrée et décontractée.", "comp": "100 % coton", "gsm": "270", "sz": ["M", "L", "XL", "2XL"], "guide": {"Taille": ["M", "L", "XL", "2XL"], "Poitrine (largeur à plat)": ["52", "56", "60", "64"], "Longueur": ["71", "74", "77", "80"]}, "ppi": 20.581, "ref": {"b": 281.2, "f": 302.2}, "cols": [{"n": "Noir", "h": "#191a1e", "v": "fonce"}, {"n": "Blanc", "h": "#f2f1f3", "v": "clair"}, {"n": "Gris foncé", "h": "#302f33", "v": "fonce"}], "c0": 0, "f": {"d": "logo", "w": 3.5, "x": 4, "y": 7}, "b": {"d": "relief", "w": 14, "x": 0, "y": 4}}, {"i": 5, "k": "RQ0049", "n": "Hoodie zippé carreauté", "cat": "Hoodies", "bl": "Coupe carrée, capuchon doublé de carreaux.", "comp": "Coton et polyester · contraste : 100 % polyester", "gsm": "350", "sz": ["S", "M", "L", "XL", "2XL"], "guide": {"Taille": ["S", "M", "L", "XL", "2XL"], "Poitrine (largeur à plat)": ["63", "65", "67", "69", "71"], "Longueur": ["60", "62", "64", "66", "68"]}, "ppi": 21.609, "ref": {"b": 393.7, "f": 393.7}, "cols": [{"n": "Noir", "h": "#222222", "v": "fonce"}, {"n": "Gris chiné", "h": "#cfcdcc", "v": "clair"}], "c0": 1, "f": {"d": "logo", "w": 3.5, "x": 4.3, "y": 3.51}, "b": {"d": "relief", "w": 14, "x": 0, "y": 1.72}}, {"i": 6, "k": "UT0319", "n": "Coton ouaté quart-zip", "cat": "Cotons ouatés", "bl": "Coupe carrée, col zippé et petit col rabattu.", "comp": "Extérieur : 61 % coton, 39 % polyester · doublure : polyester", "gsm": "350", "sz": ["XS", "S", "M", "L", "XL", "2XL"], "guide": {"Taille": ["XS", "S", "M", "L", "XL", "2XL"], "Poitrine (largeur à plat)": ["55", "57.5", "60", "63", "65", "67"], "Longueur": ["63", "65", "67", "69", "71", "73"]}, "ppi": 19.655, "ref": {"b": 177.0, "f": 177.0}, "cols": [{"n": "Noir", "h": "#262a2b", "v": "fonce"}, {"n": "Gris perle", "h": "#ececea", "v": "clair"}, {"n": "Avoine", "h": "#b6b7b0", "v": "clair"}, {"n": "Gris chiné", "h": "#7e8285", "v": "fonce"}, {"n": "Café", "h": "#52493f", "v": "fonce"}], "c0": 0, "f": {"d": "logo", "w": 3.5, "x": 4.17, "y": 9.59}, "b": {"d": "voix", "w": 14, "x": 0, "y": 5.92}}, {"i": 7, "k": "R00286", "n": "Hoodie molletonné oversize", "cat": "Hoodies", "bl": "Molleton bien chaud et coupe généreuse. Offert en 24 couleurs.", "comp": "42 % coton, 53 % polyester, 5 % autres fibres", "gsm": "350", "sz": ["S", "M", "L", "XL", "2XL"], "guide": {"Taille": ["S", "M", "L", "XL", "2XL"], "Poitrine (largeur à plat)": ["66", "68", "70", "72", "74"], "Longueur": ["70", "72", "74", "76", "78"]}, "ppi": 18.506, "ref": {"b": 410.5, "f": 410.5}, "cols": [{"n": "Noir", "h": "#000000", "v": "fonce"}, {"n": "Blanc", "h": "#ffffff", "v": "clair"}, {"n": "Avoine", "h": "#ede9dd", "v": "clair"}, {"n": "Gris chiné", "h": "#d9d9dd", "v": "clair"}, {"n": "Sable", "h": "#d2b8a4", "v": "clair"}, {"n": "Mauve foncé", "h": "#b29caf", "v": "clair"}, {"n": "Bleu moyen", "h": "#799cc9", "v": "clair"}, {"n": "Vert menthe", "h": "#559f99", "v": "fonce"}, {"n": "Taupe", "h": "#807465", "v": "fonce"}, {"n": "Bleu Klein", "h": "#4657c9", "v": "fonce"}, {"n": "Gris", "h": "#5f6368", "v": "fonce"}, {"n": "Brun", "h": "#7f5c48", "v": "fonce"}, {"n": "Café", "h": "#50251d", "v": "fonce"}, {"n": "Bleu marine", "h": "#202742", "v": "fonce"}, {"n": "Vert forêt", "h": "#05392d", "v": "fonce"}, {"n": "Bleu ciel", "h": "#b4c3cc", "v": "clair"}, {"n": "Gris pâle", "h": "#8e8d89", "v": "clair"}, {"n": "Bleu ardoise", "h": "#565a65", "v": "fonce"}, {"n": "Brun foncé", "h": "#6a5650", "v": "fonce"}, {"n": "Abricot", "h": "#e8e1d1", "v": "clair"}, {"n": "Prune", "h": "#411f2c", "v": "fonce"}, {"n": "Rouge", "h": "#862628", "v": "fonce"}, {"n": "Rose", "h": "#f1d0d7", "v": "clair"}, {"n": "Bleu denim", "h": "#657492", "v": "fonce"}], "c0": 13, "f": {"d": "logo", "w": 3.5, "x": 0, "y": 3.63}, "b": {"d": "relief", "w": 14, "x": 0, "y": 1.5}}, {"i": 8, "k": "UT0301", "n": "Veste col montant raglan", "cat": "Vestes", "bl": "Manches raglan, zip pleine longueur, col montant.", "comp": "Extérieur : polyester, coton et élasthanne · doublure : polyester et élasthanne", "gsm": "380", "sz": ["S", "M", "L", "XL", "2XL", "3XL"], "guide": {"Taille": ["S", "M", "L", "XL", "2XL", "3XL"], "Poitrine (largeur à plat)": ["52.5", "54.5", "56.5", "58.5", "60.5", "62.5"], "Longueur": ["65", "67", "69", "71", "73", "75"]}, "ppi": 22.927, "ref": {"b": 185.2, "f": 185.2}, "cols": [{"n": "Noir", "h": "#1b1c1e", "v": "fonce"}, {"n": "Camel pâle", "h": "#e2dbc8", "v": "clair"}, {"n": "Bleu ciel", "h": "#d6dee1", "v": "clair"}, {"n": "Gris chiné", "h": "#9da09f", "v": "clair"}, {"n": "Lime", "h": "#cac16a", "v": "clair"}, {"n": "Bleu marine", "h": "#263137", "v": "fonce"}], "c0": 5, "f": {"d": "logo", "w": 3.5, "x": 4, "y": 7}, "b": {"d": "signature", "w": 14, "x": 0, "y": 7.01}}, {"i": 9, "k": "UT0238", "n": "Polo", "cat": "Polos", "bl": "Le polo classique, avec un peu d’extensibilité.", "comp": "49 % polyester, 42 % coton, 9 % élasthanne", "gsm": "240", "sz": ["S", "M", "L", "XL", "2XL", "3XL"], "guide": {"Taille": ["S", "M", "L", "XL", "2XL", "3XL"], "Poitrine (largeur à plat)": ["53.5", "55.5", "57.5", "59.5", "61.5", "63.5"], "Longueur": ["67.5", "69.5", "71.5", "73.5", "75.5", "76.5"]}, "ppi": 22.164, "ref": {"b": 119.2, "f": 119.2}, "cols": [{"n": "Noir", "h": "#13120e", "v": "fonce"}, {"n": "Blanc", "h": "#f0efed", "v": "clair"}, {"n": "Abricot", "h": "#faebce", "v": "clair"}, {"n": "Gris chiné", "h": "#a9afb2", "v": "clair"}, {"n": "Bleu marine", "h": "#1b2435", "v": "fonce"}], "c0": 4, "f": {"d": "logo", "w": 3.5, "x": 4.44, "y": 8.48}, "b": {"d": "relief", "w": 14, "x": 0, "y": 4.74}}, {"i": 10, "k": "RW0075", "n": "Hoodie coupe décontractée", "cat": "Hoodies", "bl": "Capuchon à cordons et poche kangourou.", "comp": "100 % polyester", "gsm": "300", "sz": ["S", "M", "L", "XL", "2XL", "3XL"], "guide": {"Taille": ["S", "M", "L", "XL", "2XL", "3XL"], "Poitrine (largeur à plat)": ["59", "61", "63", "65", "68", "69"], "Longueur": ["67", "69", "71", "73", "75", "77"]}, "ppi": 20.26, "ref": {"b": 300.4, "f": 300.4}, "cols": [{"n": "Noir", "h": "#1f1f22", "v": "fonce"}, {"n": "Blanc", "h": "#f0efec", "v": "clair"}, {"n": "Avoine", "h": "#eae9e6", "v": "clair"}, {"n": "Gris chiné", "h": "#d8dadb", "v": "clair"}, {"n": "Bleu marine", "h": "#1e2630", "v": "fonce"}], "c0": 4, "f": {"d": "logo", "w": 3.5, "x": 0, "y": 4.08}, "b": {"d": "brevet", "w": 14, "x": 0, "y": 3.11}}, {"i": 11, "k": "RW0007", "n": "Coton ouaté à bandes", "cat": "Cotons ouatés", "bl": "Col rond et bandes contrastées sur les épaules.", "comp": "Coton et polyester · bandes : 100 % polyester", "gsm": "380", "sz": ["S", "M", "L", "XL", "2XL", "3XL"], "guide": {"Taille": ["S", "M", "L", "XL", "2XL", "3XL"], "Poitrine (largeur à plat)": ["58", "60", "62", "64", "66", "68"], "Longueur": ["68", "70", "72", "74", "76", "78"]}, "ppi": 22.338, "ref": {"b": 256.5, "f": 256.5}, "cols": [{"n": "Noir", "h": "#1d1c21", "v": "fonce"}, {"n": "Blanc", "h": "#eaebef", "v": "clair"}, {"n": "Gris perle", "h": "#d9d9db", "v": "clair"}, {"n": "Bleu ciel", "h": "#bccfd7", "v": "clair"}, {"n": "Mauve", "h": "#4e3555", "v": "fonce"}, {"n": "Bleu marine", "h": "#262839", "v": "fonce"}], "c0": 0, "f": {"d": "logo", "w": 3.5, "x": 0, "y": 5.46}, "b": {"d": "repetition", "w": 15.62, "x": 0, "y": 3.19}}, {"i": 12, "k": "MT0003", "n": "Quart-zip ajusté", "cat": "Cotons ouatés", "bl": "Coupe plus ajustée, tissu extensible.", "comp": "93 % polyester, 7 % élasthanne", "gsm": "330", "sz": ["M", "L", "XL", "2XL"], "guide": {"Taille": ["M", "L", "XL", "2XL"], "Poitrine (largeur à plat)": ["57", "59", "61", "63"], "Longueur": ["70.5", "72.5", "74.5", "76.5"]}, "ppi": 21.633, "ref": {"b": 105.8, "f": 105.8}, "cols": [{"n": "Noir", "h": "#191918", "v": "fonce"}, {"n": "Blanc", "h": "#f7f7f7", "v": "clair"}, {"n": "Jaune pâle", "h": "#fffce3", "v": "clair"}], "c0": 0, "f": {"d": "logo", "w": 3.5, "x": 4.23, "y": 8.74}, "b": {"d": "relief", "w": 14, "x": 0, "y": 6.65}}, {"i": 13, "k": "RT0061", "n": "Manches longues essentiel", "cat": "Manches longues", "bl": "Le classique à manches longues, doux et simple.", "comp": "85 % coton, 15 % polyester", "gsm": "280", "sz": ["S", "M", "L", "XL", "2XL"], "guide": {"Taille": ["S", "M", "L", "XL", "2XL"], "Poitrine (largeur à plat)": ["55", "57", "59", "61", "63"], "Longueur": ["68", "70", "72", "74", "76"]}, "ppi": 17.952, "ref": {"b": 207.0, "f": 207.0}, "cols": [{"n": "Noir", "h": "#262428", "v": "fonce"}, {"n": "Blanc", "h": "#e9e9e9", "v": "clair"}, {"n": "Gris chiné", "h": "#c5c5ca", "v": "clair"}, {"n": "Rose", "h": "#fbd5d2", "v": "clair"}, {"n": "Vert tendre", "h": "#d3e0c0", "v": "clair"}, {"n": "Crème", "h": "#f9ecbd", "v": "clair"}, {"n": "Bourgogne", "h": "#851322", "v": "fonce"}, {"n": "Café", "h": "#423127", "v": "fonce"}, {"n": "Bleu marine", "h": "#1b1c2a", "v": "fonce"}], "c0": 8, "f": {"d": "logo", "w": 3.5, "x": 4, "y": 7}, "b": {"d": "relief", "w": 14, "x": 0, "y": 4}}, {"i": 14, "k": "RU0010", "n": "T-shirt 100 % coton", "cat": "T-shirts", "bl": "Plus léger, en pur coton. Offert en 16 couleurs.", "comp": "100 % coton", "gsm": "180", "sz": ["M", "L", "XL", "2XL", "3XL"], "guide": {"Taille": ["M", "L", "XL", "2XL", "3XL"], "Poitrine (largeur à plat)": ["50", "52.5", "54.5", "57", "59"], "Longueur": ["66", "68", "70", "72", "74"]}, "ppi": 22.062, "ref": {"b": 198.0, "f": 198.0}, "cols": [{"n": "Noir", "h": "#141414", "v": "fonce"}, {"n": "Blanc pur", "h": "#f3f4f5", "v": "clair"}, {"n": "Gris chiné", "h": "#e1e1e1", "v": "clair"}, {"n": "Bleu poudre", "h": "#cddef8", "v": "clair"}, {"n": "Abricot pâle", "h": "#fff6df", "v": "clair"}, {"n": "Kaki", "h": "#e7b880", "v": "clair"}, {"n": "Rose", "h": "#e4a2a2", "v": "clair"}, {"n": "Jaune", "h": "#ffe998", "v": "clair"}, {"n": "Gris charbon", "h": "#525252", "v": "fonce"}, {"n": "Vert armée", "h": "#454d2f", "v": "fonce"}, {"n": "Caramel", "h": "#692f15", "v": "fonce"}, {"n": "Bleu marine", "h": "#293946", "v": "fonce"}, {"n": "Rose vif", "h": "#d11843", "v": "fonce"}, {"n": "Bourgogne", "h": "#820211", "v": "fonce"}, {"n": "Raisin", "h": "#3c0e1e", "v": "fonce"}, {"n": "Bleu foncé", "h": "#0e1125", "v": "fonce"}], "c0": 0, "f": {"d": "logo", "w": 3.5, "x": 4, "y": 7}, "b": {"d": "relief", "w": 14, "x": 0, "y": 4}}, {"i": 15, "k": "RQ0024", "n": "Cardigan molletonné", "cat": "Vestes", "bl": "Molleton épais à boutons-pression, très chaud.", "comp": "56 % coton, 44 % polyester", "gsm": "450", "sz": ["S", "M", "L", "XL", "2XL"], "guide": {"Taille": ["S", "M", "L", "XL", "2XL"], "Poitrine (largeur à plat)": ["64", "66", "68", "70", "72"], "Longueur": ["66", "68", "70", "72", "74"]}, "ppi": 20.451, "ref": {"b": 189.0, "f": 187.5}, "cols": [{"n": "Noir", "h": "#262525", "v": "fonce"}, {"n": "Gris chiné", "h": "#c7c8cd", "v": "clair"}], "c0": 1, "f": {"d": "logo", "w": 3.5, "x": 5.44, "y": 9.81}, "b": {"d": "relief", "w": 14, "x": 0, "y": 5.28}}], "asp": {"relief": 1.0877, "voix": 1.1464, "logo": 0.265, "empile": 0.8962, "symbole": 1.0, "ondulation": 1.1567, "isolignes": 1.1616, "repetition": 1.1018, "signature": 0.8121, "brevet": 1.0853, "agent": 0.5678}}, ITEMS=DATA.items, ASP=DATA.asp;
+const BACK={relief:'06 Relief',voix:'17 Voix',isolignes:'36 Isolignes',ondulation:'41 Ondulation',brevet:'131 Brevet',signature:'134 Signature',repetition:'150 Répétition',agent:'Boîte IDblu Agent'};
+const FRONT={logo:{n:'Logo IDblu',w:3.5},symbole:{n:'Symbole',w:2.5},empile:{n:'Logo empilé',w:4},agent:{n:'Boîte IDblu Agent',w:3.5}};
+const AREA_W=15.75, AREA_H=20.47, TOP={f:3,b:1.5};
+const $=id=>document.getElementById(id);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+// state
+const S={c:{},b:{},f:{}}; let fav=new Set(); try{fav=new Set(JSON.parse(localStorage.getItem('idblu-fav')||'[]'))}catch(e){}
+let cat='Tout', onlyFav=false;
+const ci=p=>S.c[p.k]??p.c0, col=p=>p.cols[ci(p)];
+function slot(p,s){const o=p[s], d=S[s][p.k]||o.d, a=ASP[d];
+  let w=s==='b'?o.w:(d===o.d?o.w:FRONT[d].w); w=Math.min(w,AREA_W,(TOP[s]+AREA_H-o.y)/a); return {d,w,x:o.x,y:o.y}}
+function layer(p,s,cls){const box=el('div',cls||'');const o=slot(p,s),v=col(p).v;
+  const g=el('img','g');g.src=`c/${p.i}/${ci(p)}${s}.webp`;g.alt='';g.loading='lazy';g.decoding='async';
+  const d=el('img');d.src=`d/${o.d}-${v}.webp`;d.alt='';d.loading='lazy';
+  d.style.width=o.w*p.ppi/1050*100+'%';d.style.left=(525+(o.x-o.w/2)*p.ppi)/1050*100+'%';d.style.top=(p.ref[s]+o.y*p.ppi)/1175*100+'%';
+  if(v==='clair')d.style.mixBlendMode='multiply';box.append(g,d);return box}
+function garment(p,s,alt){const gm=el('div','gm');gm.setAttribute('role','img');gm.setAttribute('aria-label',alt||`${p.n}, ${col(p).n}, ${s==='f'?'avant':'dos'}`);
+  const f=layer(p,s);f.style.cssText='position:absolute;inset:0';gm.append(f);return gm}
+function saveFav(){try{localStorage.setItem('idblu-fav',JSON.stringify([...fav]))}catch(e){};$('favn').textContent=fav.size}
+function heartBtn(p,cls){const b=el('button',cls||'heart');b.innerHTML=HEART;const set=()=>{const on=fav.has(p.k);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?`Retirer ${p.n} des coups de cœur`:`Ajouter ${p.n} aux coups de cœur`)};set();
+  b.addEventListener('click',e=>{e.stopPropagation();fav.has(p.k)?fav.delete(p.k):fav.add(p.k);saveFav();set();if(onlyFav)grid()});return b}
+function dots(p,onPick,big){const w=el('div','dots');w.setAttribute('role','group');w.setAttribute('aria-label',`Couleurs de ${p.n}`);
+  p.cols.forEach((c,j)=>{const d=el('button','dot');d.style.background=c.h;d.title=c.n;d.setAttribute('aria-label',c.n);d.setAttribute('aria-pressed',j===ci(p));
+    d.addEventListener('click',e=>{e.stopPropagation();S.c[p.k]=j;onPick()});w.append(d)});return w}
+
+// cards
+function card(p){
+  const c=el('article','card');
+  const open=el('button','open');open.setAttribute('aria-label',`Voir ${p.n} en ${col(p).n}`);
+  const gm=el('div','gm');const fr=layer(p,'f');fr.style.cssText='position:absolute;inset:0';const bk=layer(p,'b','back');bk.style.cssText='position:absolute;inset:0';gm.append(fr,bk);
+  gm.setAttribute('role','img');gm.setAttribute('aria-label',`${p.n}, ${col(p).n}`);
+  open.append(gm);open.addEventListener('click',()=>openP(p));
+  const wrap=el('div');wrap.style.position='relative';wrap.append(open,heartBtn(p),el('span','badge',`${p.cols.length} couleurs`));
+  const info=el('div','info');const h=el('h3',null,p.n);const ct=el('div','cat',p.cat);
+  const cn=el('div','cname',col(p).n);
+  info.append(h,ct,dots(p,()=>c.replaceWith(card(p))),cn);
+  c.append(wrap,info);return c}
+function grid(){
+  const list=ITEMS.filter(p=>(cat==='Tout'||p.cat===cat)&&(!onlyFav||fav.has(p.k)));
+  $('grid').replaceChildren(...(list.length?list.map(card):[el('div','empty',onlyFav?'Aucun coup de cœur pour l’instant. Touchez le petit cœur sur un morceau pour le garder ici.':'Aucun morceau dans cette catégorie.')]));
+}
+function chips(){const cats=['Tout',...new Set(ITEMS.map(p=>p.cat))];
+  $('chips').replaceChildren(...cats.map(c=>{const b=el('button','chip',c);const n=c==='Tout'?ITEMS.length:ITEMS.filter(p=>p.cat===c).length;b.append(el('small',null,String(n)));b.setAttribute('aria-pressed',c===cat);
+    b.addEventListener('click',()=>{cat=c;chips();grid()});return b}))}
+$('favbtn').addEventListener('click',()=>{onlyFav=!onlyFav;$('favbtn').setAttribute('aria-pressed',onlyFav);grid();document.getElementById('collection').scrollIntoView()});
+
+// hero stack
+[7,0,10].forEach((i,n)=>{const p=ITEMS[i];const m=el('div','m');m.append(garment(p,n===1?'b':'f'));$('stack').append(m)});
+
+// designs gallery
+$('dgal').replaceChildren(...[...Object.entries(BACK).map(([k,n])=>[k,n,'fonce']),...Object.entries(FRONT).filter(([k])=>!BACK[k]).map(([k,v])=>[k,v.n,'clair'])].map(([k,n,v])=>{
+  const d=el('div','dcard'+(v==='clair'?' lt':''));const im=el('div','im');const i=el('img');i.src=`d/${k}-${v}.webp`;i.alt=n;i.loading='lazy';im.append(i);d.append(im,el('span',null,n));return d}));
+
+// product dialog
+let cur=null, view='f', zoom=false;
+function pdRender(){const p=cur;
+  $('pdname').textContent=p.n;$('pdcat').textContent=`${p.cat} · ${p.gsm} g/m²`;$('pdbl').textContent=p.bl;
+  $('pdcl').innerHTML='';$('pdcl').append('Couleur : ',el('b',null,col(p).n),` · ${p.cols.length} au choix`);
+  const dd=dots(p,pdRender);dd.id='pddots';$('pddots').replaceWith(dd);
+  document.querySelectorAll('.seg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+  const z=$('zoomer');z.classList.toggle('on',zoom);z.setAttribute('aria-label',zoom?'Dézoomer':'Zoomer sur l’image');
+  const g=garment(p,view);if(zoom){g.style.transform='scale(2.2)';g.style.transformOrigin=z.dataset.o||'50% 40%'}z.replaceChildren(g);
+  const v=col(p).v;
+  const opt=(map,s)=>{const w=$(s==='b'?'optb':'optf');w.classList.toggle('dk',v==='fonce');const curd=slot(p,s).d;
+    w.replaceChildren(...Object.entries(map).map(([k,m])=>{const b=el('button','opt');const oi=el('div','oi');const i=el('img');i.src=`d/${k}-${v}.webp`;i.alt='';oi.append(i);b.append(oi,el('span',null,typeof m==='string'?m:m.n));
+      b.setAttribute('aria-pressed',k===curd);b.addEventListener('click',()=>{S[s][p.k]=k;view=s;pdRender();refreshCard(p)});return b}))};
+  opt(BACK,'b');opt(FRONT,'f');
+  $('pdsz').replaceChildren(...p.sz.map(s=>el('span',null,s)));
+  $('pdall').textContent=`Toutes les couleurs (${p.cols.length})`;
+  $('allc').replaceChildren(...p.cols.map((c,j)=>{const b=el('button');b.setAttribute('aria-pressed',j===ci(p));b.setAttribute('aria-label',c.n);b.title=c.n;
+    const save=S.c[p.k];S.c[p.k]=j;b.append(garment(p,view,c.n));if(save===undefined)delete S.c[p.k];else S.c[p.k]=save;
+    b.addEventListener('click',()=>{S.c[p.k]=j;pdRender();refreshCard(p)});return b}));
+  const ph=$('pdheart');const on=fav.has(p.k);ph.setAttribute('aria-pressed',on);ph.setAttribute('aria-label',on?'Retirer des coups de cœur':'Ajouter aux coups de cœur');
+  $('pdfacts').replaceChildren(...[['Tissu',p.comp],['Grammage',`${p.gsm} g/m²`],['Tailles',p.sz.join(', ')]].flatMap(([a,b])=>[el('dt',null,a),el('dd',null,b)]));
+  const rows=Object.entries(p.guide);const t=$('pdguide');t.replaceChildren();
+  rows.forEach(([k,vals],r)=>{const tr=el('tr');tr.append(el(r?'td':'th',null,k));vals.forEach(x=>tr.append(el(r?'td':'th',null,String(x).replace('.',','))));t.append(tr)});
+}
+function refreshCard(p){/* keep grid card in sync with dialog choices */grid()}
+function openP(p){cur=p;view='f';zoom=false;pdRender();$('pd').showModal();history.replaceState(null,'','#'+p.k)}
+$('pdclose').addEventListener('click',()=>$('pd').close());
+$('pd').addEventListener('close',()=>{history.replaceState(null,'',location.pathname+location.search);grid()});
+$('pd').addEventListener('click',e=>{if(e.target===$('pd'))$('pd').close()});
+$('pdheart').addEventListener('click',()=>{fav.has(cur.k)?fav.delete(cur.k):fav.add(cur.k);saveFav();pdRender()});
+document.querySelectorAll('.seg').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;pdRender()}));
+const z=$('zoomer');
+const origin=e=>{const r=z.getBoundingClientRect();return `${((e.clientX-r.left)/r.width*100).toFixed(1)}% ${((e.clientY-r.top)/r.height*100).toFixed(1)}%`};
+const setZoom=(on,o)=>{zoom=on;z.dataset.o=o;z.classList.toggle('on',on);z.setAttribute('aria-label',on?'Dézoomer':'Zoomer sur l\u2019image');const g=z.querySelector('.gm');if(g){g.style.transformOrigin=o;g.style.transform=on?'scale(2.2)':''}};
+z.addEventListener('click',e=>setZoom(!zoom,origin(e)));
+z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setZoom(!zoom,'50% 40%')}});
+z.addEventListener('pointermove',e=>{if(!zoom)return;z.dataset.o=origin(e);const g=z.querySelector('.gm');if(g)g.style.transformOrigin=z.dataset.o});
+
+chips();grid();saveFav();
+const h=location.hash.slice(1);const hp=ITEMS.find(p=>p.k===h);if(hp)openP(hp);
+}
+</script>
+</body>
+</html>
